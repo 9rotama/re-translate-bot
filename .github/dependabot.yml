@@ -7,9 +7,14 @@ updates:
       time: '09:00'
       timezone: Asia/Tokyo
     open-pull-requests-limit: 99
+    # 自動マージで人が見ない分、乗っ取られた直後のリリースを取り込まないよう寝かせる。
+    cooldown:
+      default-days: 5
   - package-ecosystem: github-actions
     directory: '/'
     schedule:
       interval: daily
       time: '09:00'
       timezone: Asia/Tokyo
+    cooldown:
+      default-days: 5
