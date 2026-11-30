@@ -1,0 +1,33 @@
+name: Dependabot auto-merge
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+# 自動マージを予約するだけで、マージの可否は main の必須チェック（ci.yml の4つ）に任せる。
+jobs:
+  automerge:
+    # actor だと人が再実行したときに人の名前になるので、PR の作成者で判定する。
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3.1.0
+      # github-actions の更新は actions.lock が追従するか確かめていないので、npm に限る。
+      # dependencies は 0.x なので、minor は changelog を読んでから手でマージする。
+      - if: >-
+          steps.meta.outputs.package-ecosystem == 'npm_and_yarn' && (
+            (steps.meta.outputs.dependency-type == 'direct:development' &&
+             steps.meta.outputs.update-type != 'version-update:semver-major') ||
+            (steps.meta.outputs.dependency-type == 'direct:production' &&
+             steps.meta.outputs.update-type == 'version-update:semver-patch')
+          )
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
