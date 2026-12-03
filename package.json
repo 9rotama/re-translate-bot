@@ -34,7 +34,7 @@
 		"drizzle-orm": "0.45.4"
 	},
 	"devDependencies": {
-		"@cloudflare/vitest-plugin": "1.9.2",
+		"@cloudflare/vitest-plugin": "1.10.0",
 		"@types/node": "26.6.10",
 		"@vitest/coverage-istanbul": "5.1.1",
 		"lefthook": "2.2.3",
