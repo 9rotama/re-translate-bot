@@ -1,6 +1,6 @@
 # 無駄翻訳bot
 
-![Frame 2](https://user-images.githubusercontent.com/65887771/171993445-42c0909b-fd47-4283-b719-16b94dd7838c.png)
+![無駄翻訳bot](docs/images/logo.svg)
 
 Discordで送った文章を、いくつもの言語を経由して再翻訳するbot
 
