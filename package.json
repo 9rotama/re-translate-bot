@@ -37,7 +37,7 @@
 		"@cloudflare/vitest-plugin": "1.11.3",
 		"@types/node": "26.6.12",
 		"@vitest/coverage-istanbul": "5.1.1",
-		"lefthook": "2.3.2",
+		"lefthook": "2.3.3",
 		"oxfmt": "0.83.0",
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2008",
